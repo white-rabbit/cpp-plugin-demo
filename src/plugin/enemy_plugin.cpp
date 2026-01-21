@@ -5,6 +5,15 @@
 
 #include <cstring>
 
+// NOTE: Here we use CRTP (Curiously Recurring Template Pattern) for
+// polymorphic behavior, relying on Empty Base Optimization (EBO).
+// This works only if the base types are empty (no data-members) and do not
+// have virtual functions.
+// Thus, even though behavior is kinda polymorphic, the struct still has
+// standard layout, so it is (in practice) safe to pass such objects across the
+// DLL/shared library boundary. This enables ABI stability and zero-overhead
+// polymorphism, while preserving standard layout for POD-like interaction (as
+// no virtual methods are used).
 struct Zombie : EntityBase<Zombie>, Mortal<Zombie> {
         Health hp;
         bool is_dead;
