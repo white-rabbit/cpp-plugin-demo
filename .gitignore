@@ -1,0 +1,13 @@
+# Ignore build artifacts and local development files
+/build/
+/compile_commands.json
+/.cache
+/.clangd
+/.clang-format
+# IDE/editor files
+*.swp
+*.swo
+*.DS_Store
+.idea/
+.vscode/
+
